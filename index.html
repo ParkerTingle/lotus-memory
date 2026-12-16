@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Preserved Lotus</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Stage 1: Interactive static flower garden -->
+  <div id="garden-layer" aria-hidden="true"></div>
+  <!-- Stages 2 & 3: Falling flowers (hidden until unlocked) -->
+  <div id="petals-layer" aria-hidden="true"></div>
+
+  <!-- STAGE 1: Secret Lock Screen -->
+  <section id="stage-lock" class="stage active">
+    <div class="card">
+      <div class="lotus-mark" aria-hidden="true">✿</div>
+      <h1>A Small Keepsake</h1>
+      <p class="subtitle">Enter our secret word to unlock</p>
+
+      <form id="unlock-form" autocomplete="off">
+        <input
+          id="password-input"
+          type="password"
+          placeholder="Secret word..."
+          required
+        />
+        <button type="submit">Unlock</button>
+      </form>
+
+      <p id="error-msg" class="error-msg" role="alert"></p>
+
+      <button id="hint-toggle" class="hint-toggle" type="button">Need a hint?</button>
+      <p id="hint-text" class="hint-text" hidden>
+        Hint: Our First Movie Date!
+      </p>
+    </div>
+  </section>
+
+  <!-- STAGE 2: Tap-to-Open Envelope -->
+  <section id="stage-envelope" class="stage">
+    <p class="hint">Tap the seal to open</p>
+    <button id="envelope-btn" class="envelope" type="button" aria-label="Open keepsake envelope">
+      <span class="envelope-flap"></span>
+      <span class="wax-seal">♥</span>
+    </button>
+  </section>
+
+  <!-- STAGE 3: The Lotus Keepsake Story -->
+  <main id="stage-story" class="stage">
+    <header class="story-header reveal">
+      <h1>Preserved in Time</h1>
+      <p class="date-label">A lotus kept from fading</p>
+    </header>
+
+    <!-- Polaroid Video Frame -->
+    <figure class="polaroid reveal">
+      <video id="lotus-video" src="assets/preservation.mp4" controls playsinline preload="metadata"></video>
+      <figcaption>How each petal was saved</figcaption>
+    </figure>
+
+    <!-- Preserved Lotus Photo -->
+    <figure class="polaroid reveal">
+      <img src="assets/dried-lotus.jpg" alt="Preserved lotus petals arranged on paper" />
+      <figcaption>Even after drying, it still blooms</figcaption>
+    </figure>
+
+    <!-- Personal Note + Signature + Final Surprise -->
+    <article class="note-card reveal">
+      <h2>A Note For You</h2>
+      <p>
+        Write your personal story or message here — why you plucked this
+        lotus, why you refused to let it fade, and what this frame means to you.
+      </p>
+      <p class="signature">— Yours always</p>
+
+      <div class="surprise-box">
+        <button id="surprise-btn" class="surprise-btn" type="button">One last thing ♥</button>
+        <p id="surprise-msg" class="surprise-msg" hidden>
+          Even when petals dry and seasons change, my love for you only blooms deeper.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
